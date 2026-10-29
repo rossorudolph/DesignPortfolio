@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=gray-field-v5" />
+    <link rel="stylesheet" href="style.css?v=gray-field-v21" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -12,15 +12,140 @@
     <link rel="icon" type="image/svg+xml" href="favicon r.svg">
     <title>Conservatory of Flowers — Ross Rudolph</title>
     <style>
-      .conservatory-page .bodycontainer {
-        align-items: flex-start;
+      .conservatory-page {
+        --cons-blue: #0000EC;
+        --cons-mac-max: 1440px;
+        font-size: 21px;
       }
-      .conservatory-page .conservatory-hero img,
-      .conservatory-page .conservatory-full img {
+
+      .conservatory-page .project-content {
+        max-width: var(--cons-mac-max);
+        padding-top: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .conservatory-page p,
+      .conservatory-page .conservatory-col-text p {
+        font-size: 18px;
+        line-height: 1.65;
+        font-weight: 400;
+      }
+
+      .conservatory-page.project-page.dark-moss-theme .bodycontainer2.conservatory-hero,
+      .conservatory-page.project-page .bodycontainer2.conservatory-hero {
+        position: relative;
+        margin-top: 0 !important;
+        margin-bottom: 2.5rem !important;
+        width: 100%;
+        max-width: var(--cons-mac-max);
+        left: 0;
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+      .conservatory-page .conservatory-hero-media {
         width: 100%;
         height: auto;
         display: block;
       }
+      .conservatory-page .conservatory-title-bar {
+        position: absolute;
+        left: 50%;
+        top: 1.15rem;
+        transform: translateX(-50%);
+        width: min(92%, 1060px);
+        min-height: clamp(7.5rem, 14vw, 10.5rem);
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 1.15rem 0.85rem;
+        background: var(--cons-blue);
+        box-sizing: border-box;
+        overflow: hidden;
+        z-index: 2;
+      }
+      .conservatory-page .conservatory-title-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .conservatory-page.project-page .conservatory-title-logo {
+        flex: 0 0 auto;
+        width: auto !important;
+        height: clamp(4.2rem, 7.5vw, 6rem) !important;
+        max-height: 6rem;
+        max-width: 6rem !important;
+        object-fit: contain;
+        object-position: left center;
+        display: block;
+        mix-blend-mode: screen;
+      }
+      .conservatory-page .conservatory-title-copy {
+        min-width: 0;
+      }
+      .conservatory-page .conservatory-title-name {
+        margin: 0;
+        color: #fff !important;
+        font-family: "EB Garamond", Garamond, serif;
+        font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+        font-weight: 400;
+        line-height: 1.1;
+      }
+      .conservatory-page .conservatory-title-sub {
+        margin: 0.28rem 0 0;
+        color: #fff !important;
+        font-family: "Gantari", "Karla", sans-serif;
+        font-size: clamp(0.9rem, 1.55vw, 1.2rem);
+        font-weight: 400;
+        line-height: 1.3;
+      }
+      .conservatory-page .conservatory-title-meta {
+        flex: 0 0 auto;
+        align-self: flex-end;
+        text-align: right;
+        color: #fff;
+        font-family: "Gantari", "Karla", sans-serif;
+        font-size: clamp(0.78rem, 1.15vw, 0.95rem);
+        line-height: 1.35;
+        white-space: nowrap;
+        padding-left: 0.35rem;
+        padding-bottom: 0.1rem;
+      }
+
+      .conservatory-page .bodycontainer {
+        align-items: flex-start;
+      }
+      .conservatory-page.project-page.dark-moss-theme .bodycontainer2.conservatory-bleed,
+      .conservatory-page.project-page .bodycontainer2.conservatory-bleed {
+        width: 100%;
+        max-width: var(--cons-mac-max);
+        left: 0;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+      .conservatory-page .conservatory-bleed img,
+      .conservatory-page .conservatory-col-photo img,
+      .conservatory-page .conservatory-col-narrow img,
+      .conservatory-page .conservatory-col-wide img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+      }
+
       .conservatory-page .conservatory-col-text {
         flex: 1.05;
         min-width: 0;
@@ -47,17 +172,56 @@
         margin: 0.55rem 0 0;
         font-size: 0.92em;
         line-height: 1.45;
+        font-weight: 400;
       }
-      .conservatory-page h2 {
-        margin: 0.35rem 0 1.25rem;
+
+      .conservatory-page .conservatory-ba {
+        position: relative;
       }
+      .conservatory-page .conservatory-ba-label {
+        position: absolute;
+        left: 50%;
+        bottom: 0.75rem;
+        transform: translateX(-50%);
+        margin: 0;
+        color: #fff !important;
+        font-family: "Gantari", "Karla", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+      }
+
       @media (max-width: 768px) {
+        .conservatory-page {
+          font-size: 18px;
+        }
         .conservatory-page .conservatory-col-narrow,
         .conservatory-page .conservatory-col-wide,
         .conservatory-page .conservatory-col-text,
         .conservatory-page .conservatory-col-photo {
           flex: 1 1 100%;
           width: 100%;
+        }
+        .conservatory-page .conservatory-title-bar {
+          top: 0.85rem;
+          width: calc(100% - 1rem);
+          min-height: 5.5rem;
+          padding: 0.65rem 0.7rem;
+          gap: 0.55rem;
+        }
+        .conservatory-page.project-page .conservatory-title-logo {
+          height: 3.1rem !important;
+          max-height: 3.1rem;
+          max-width: 3.1rem !important;
+        }
+        .conservatory-page .conservatory-title-name {
+          font-size: clamp(1.3rem, 6vw, 1.7rem);
+        }
+        .conservatory-page .conservatory-title-meta {
+          font-size: 0.68rem;
         }
       }
     </style>
@@ -70,10 +234,20 @@
         <div class="content-wrapper project-content">
 
             <div class="bodycontainer2 conservatory-hero">
-                <div class="video-container">
-                    <img src="assets/IMG_1600.JPG" alt="Conservatory of Flowers">
+                <img class="conservatory-hero-media" src="assets/IMG_1600.JPG" alt="Conservatory of Flowers">
+                <div class="conservatory-title-bar">
+                    <div class="conservatory-title-left">
+                        <img class="conservatory-title-logo" src="assets/cas-4x.png" alt="Conservatory of Flowers">
+                        <div class="conservatory-title-copy">
+                            <h1 class="conservatory-title-name">Conservatory of Flowers</h1>
+                            <p class="conservatory-title-sub">Gardens of Golden Gate Park</p>
+                        </div>
+                    </div>
+                    <div class="conservatory-title-meta">
+                        <div>San Francisco, CA</div>
+                        <div>2025-</div>
+                    </div>
                 </div>
-                <h2>Conservatory of Flowers</h2>
             </div>
 
             <div class="bodycontainer">
@@ -87,10 +261,8 @@
                 </div>
             </div>
 
-            <div class="bodycontainer2 conservatory-full">
-                <div class="video-container">
-                    <img src="assets/IMG_4193.JPG" alt="Tropical Highlands gallery planting">
-                </div>
+            <div class="bodycontainer2 conservatory-bleed">
+                <img src="assets/IMG_4193.JPG" alt="Tropical Highlands gallery planting">
             </div>
 
             <div class="bodycontainer">
@@ -103,19 +275,23 @@
                 </div>
             </div>
 
-            <div class="bodycontainer2 conservatory-full">
-                <div class="video-container">
-                    <img src="assets/IMG_2171.JPG" alt="Conservatory of Flowers gallery view">
-                </div>
+            <div class="bodycontainer2 conservatory-bleed">
+                <img src="assets/IMG_2171.JPG" alt="Conservatory of Flowers gallery view">
             </div>
 
             <div class="bodycontainer">
                 <div class="column conservatory-col-narrow">
-                    <img src="assets/IMG_1470.JPG" alt="Rock feature for epiphyte and lithophyte collection">
+                    <div class="conservatory-ba">
+                        <img src="assets/IMG_1470.JPG" alt="Rock feature before planting">
+                        <p class="conservatory-ba-label">before</p>
+                    </div>
                     <p class="conservatory-caption">What used to be a barren wall is now a rock feature to better feature the epiphyte and lithophyte collection, planting ferns, philodendron, and begonia.</p>
                 </div>
                 <div class="column conservatory-col-wide">
-                    <img src="assets/IMG_1595.JPG" alt="Rock feature planting">
+                    <div class="conservatory-ba">
+                        <img src="assets/IMG_1595.JPG" alt="Rock feature after planting">
+                        <p class="conservatory-ba-label">after</p>
+                    </div>
                 </div>
             </div>
 
