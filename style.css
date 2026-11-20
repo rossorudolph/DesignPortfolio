@@ -55,7 +55,7 @@ body.home {
   --home-ink-soft: #5a6b5a;
   --home-inset: 60px;
   --home-menu-top: 5vh;
-  --home-menu-height: 13.5rem; /* five bordered rows */
+  --home-menu-height: 16.2rem; /* six bordered rows */
   --home-worked-bottom: 56px;
   --home-worked-height: 5rem;
 }
@@ -97,7 +97,7 @@ body.home {
   display: flex;
   flex-direction: column;
   gap: 0;
-  width: min(220px, calc(100vw - 120px));
+  width: min(248px, calc(100vw - 120px));
   pointer-events: auto;
 }
 
@@ -225,7 +225,7 @@ body.home .unit03-widget:hover {
   body.home {
     --home-inset: 20px;
     --home-menu-top: 11vh;
-    --home-menu-height: 11.5rem;
+    --home-menu-height: 13.8rem;
     --home-worked-bottom: 20px;
     --home-worked-height: 4.5rem;
   }
@@ -677,6 +677,32 @@ body.home .unit03-widget:hover {
 .art-project--placeholder {
   min-height: 40vh;
   padding-top: 1rem;
+}
+
+#trance-decay-heading {
+  margin-bottom: 2.4rem;
+}
+
+.art-project-status {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.art-project-link {
+  margin: 0.85rem 0 0;
+  font-size: 0.95rem;
+}
+
+.art-project-link a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.art-project-link a:hover {
+  opacity: 0.7;
 }
 
 /* Add this to your style.css if you want a seamless look */
