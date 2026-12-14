@@ -32,9 +32,7 @@
   }
 
   function init() {
-    var textEl = document.querySelector('.main-bio-text');
-    if (!textEl) return;
-    walkAndWrap(textEl);
+    document.querySelectorAll('.main-bio-text, .terrarium-copy').forEach(walkAndWrap);
   }
 
   if (document.readyState === 'loading') {
